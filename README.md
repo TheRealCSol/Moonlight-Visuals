@@ -41,7 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: TheRealCSol/tsukiyo-svg@main
+      - uses: TheRealCSol/Moonlight-Visuals@v1
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
       - run: |
@@ -49,3 +49,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/*.svg
           git diff --staged --quiet || (git commit -m "chore: update visuals" && git push)
+```
