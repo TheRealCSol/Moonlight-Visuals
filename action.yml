@@ -1,0 +1,28 @@
+name: "Tsukiyo SVG — Live Commit Visuals"
+description: "Generate zero-dependency animated dark-mode SVGs (tsukiyo, astrolabe, starfall, ridgeline) from your GitHub contribution graph."
+author: "CSol"
+
+inputs:
+  github_username:
+    description: "GitHub username to fetch contributions for"
+    required: false
+    default: ${{ github.repository_owner }}
+  github_token:
+    description: "GitHub token with read access to contributions"
+    required: false
+    default: ${{ github.token }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: "20"
+
+    - name: Generate SVGs
+      shell: bash
+      env:
+        GITHUB_USERNAME: ${{ inputs.github_username }}
+        GITHUB_TOKEN: ${{ inputs.github_token }}
+      run: node "${{ github.action_path }}/scripts/generate-svg.mjs"
