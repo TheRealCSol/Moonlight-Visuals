@@ -26,7 +26,7 @@ zero dependency animated dark-mode visual driven by your GitHub contribution gra
 Create `.github/workflows/tsukiyo.yml` in your profile repository:
 
 ```yaml
-name: Update Tsukiyo SVGs
+name: Update Moonlight Visuals 
 
 on:
   schedule:
